@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0e" />
+    <meta name="description" content="VARIANCE — a statistical instrument for sound and visual exploration." />
+    <title>ANOVA — VARIANCE</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="ANOVA home">ANOVA<span>®</span></a>
+        <div class="top-meta"><span class="status-dot"></span> CREATIVE SYSTEMS / 001</div>
+        <a class="github-link" href="https://github.com/anova1" target="_blank" rel="noreferrer">GITHUB ↗</a>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">EXPERIMENT 001 &nbsp; / &nbsp; STATISTICAL SYNTHESIS</p>
+          <h1>VARIANCE<span class="period">.</span></h1>
+          <p class="lede">A statistical instrument for sound and visual exploration.</p>
+          <p class="intro-copy">Change the structure of the data. Listen to its variation. Watch the system take shape.</p>
+        </section>
+
+        <section class="instrument">
+          <div class="section-heading">
+            <div><p class="eyebrow">01 / INPUT</p><h2>Statistical field</h2></div>
+            <button id="resample" class="quiet-button">↻ RESAMPLE</button>
+          </div>
+
+          <div class="controls-grid">
+            <label class="control-card group-a">
+              <span class="group-label"><i></i> GROUP A</span>
+              <span class="control-value"><output id="mean-a-value">32</output><small>MEAN</small></span>
+              <input id="mean-a" type="range" min="20" max="80" value="32" />
+              <span class="range-labels"><span>20</span><span>80</span></span>
+            </label>
+            <label class="control-card group-b">
+              <span class="group-label"><i></i> GROUP B</span>
+              <span class="control-value"><output id="mean-b-value">50</output><small>MEAN</small></span>
+              <input id="mean-b" type="range" min="20" max="80" value="50" />
+              <span class="range-labels"><span>20</span><span>80</span></span>
+            </label>
+            <label class="control-card group-c">
+              <span class="group-label"><i></i> GROUP C</span>
+              <span class="control-value"><output id="mean-c-value">68</output><small>MEAN</small></span>
+              <input id="mean-c" type="range" min="20" max="80" value="68" />
+              <span class="range-labels"><span>20</span><span>80</span></span>
+            </label>
+          </div>
+
+          <div class="spread-row">
+            <label for="spread">WITHIN-GROUP SPREAD <output id="spread-value">5.0</output></label>
+            <input id="spread" type="range" min="1" max="14" step="0.5" value="5" />
+            <span class="hint">Controls how dispersed the observations are around each group mean.</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat"><span>GRAND MEAN</span><strong id="grand-mean">50.00</strong></div>
+            <div class="stat"><span>BETWEEN-GROUP MS</span><strong id="ms-between">—</strong></div>
+            <div class="stat"><span>WITHIN-GROUP MS</span><strong id="ms-within">—</strong></div>
+            <div class="stat highlight"><span>F-STATISTIC</span><strong id="f-stat">—</strong></div>
+            <div class="stat"><span>AUDIO SEPARATION</span><strong id="separation-value">—</strong></div>
+          </div>
+          <p class="stat-note">One-way ANOVA on three random samples (10 observations each). F is mapped logarithmically to audio separation; no inferential p-value is shown.</p>
+        </section>
+
+        <section class="visual-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">02 / FIELD</p><h2>Generative space</h2></div>
+            <span class="live-label"><i></i> LIVE DATA</span>
+          </div>
+          <div class="visual-frame">
+            <canvas id="visualizer" aria-label="Animated particle clusters representing the three statistical groups"></canvas>
+            <div class="visual-overlay"><span>PARTICLE FIELD / 3 CLUSTERS</span><span id="visual-f">F = —</span></div>
+          </div>
+          <p class="visual-caption">Each cluster represents a group. Its centre follows the group mean; its radius responds to within-group spread.</p>
+        </section>
+
+        <section class="sound-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">03 / SOUND</p><h2>Ambient synthesis</h2></div>
+            <span class="sound-status" id="sound-status">ENGINE STANDBY</span>
+          </div>
+          <div class="sound-panel">
+            <div class="sound-copy"><span class="sound-icon">∿</span><div><strong>Three statistical voices</strong><p>Slow evolving tones mapped from the group means and variance.</p></div></div>
+            <div class="sound-actions">
+              <button id="play" class="primary-button">▶ START SOUND</button>
+              <button id="stop" class="quiet-button" disabled>■ STOP</button>
+            </div>
+          </div>
+          <p class="hint">Audio starts only after you press Start, due to browser audio permissions. Use headphones at a comfortable volume.</p>
+        </section>
+      </main>
+
+      <footer><span>ANOVA / CREATIVE TECHNOLOGY</span><span>MATHEMATICS × SOUND × PERCEPTION</span><span>BUILD 001 — 2026</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
