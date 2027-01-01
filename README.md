@@ -1,60 +1,64 @@
-# ANOVA — VARIANCE
+# VARIANCE
 
 **A statistical instrument for sound and visual exploration.**
 
-VARIANCE explores how statistical variation can be translated into ambient sound and generative visuals.
+VARIANCE is an experimental browser instrument that translates the structure of a one-way ANOVA into an audiovisual system. Adjust three groups, change their within-group spread, and explore how the resulting variation appears in a generative particle field and an ambient three-voice synthesiser.
 
-## Experience
+> **What if you could hear variance?**
 
-- Three adjustable statistical groups, each represented by a voice.
-- Random normal samples; press **Resample** to generate a new draw.
-- One-way ANOVA calculations update from the current sample.
-- The F-statistic controls pitch separation, stereo width and reverb using a bounded logarithmic mapping.
-- Group means influence pitch; within-group spread influences filtering and particle radius.
-- A live particle field represents the three groups.
+## Explore
+
+- Three adjustable groups, each represented by an ambient synthesiser voice.
+- Random normal samples, with **Resample** generating a fresh draw.
+- Live one-way ANOVA calculations from the current observations.
+- A generative particle field whose cluster positions follow group means and whose radius responds to within-group spread.
+- An audio mapping in which the F-statistic influences pitch separation, stereo width, filtering and reverb.
+
+Audio begins only after pressing **Start Sound**, in keeping with browser audio-permission requirements. Use headphones at a comfortable volume.
+
+## How the mapping works
+
+| Statistical property | Sound | Visual |
+|---|---|---|
+| Group mean | Voice pitch | Cluster position |
+| Within-group spread | Filter character | Particle radius |
+| F-statistic | Pitch separation, stereo width and reverb | Displayed alongside the particle field |
+| New random sample | Changes the resulting voice relationships | Changes the particle arrangement |
+
+The F-statistic is mapped through a bounded logarithmic function so that very large values do not overwhelm the audio controls. Lower F values bring the voices closer together, narrow the stereo field and increase reverb; higher F values make the voices more distinct and spatially separated.
 
 ## Run locally
 
-Requires Node.js 20+ and npm.
+**Requirements:** Node.js and npm.
 
 ```bash
+git clone https://github.com/anova1/variance.git
+cd variance
 npm install
 npm run dev
 ```
 
-Open the local Vite URL, usually `http://localhost:5173`.
+Open the local URL printed by Vite (usually `http://localhost:5173`).
 
-Build and preview:
+To create and preview a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Mapping
+## Built with
 
-| Statistical property | Sound | Visual |
-|---|---|---|
-| Group mean | Voice pitch | Cluster position |
-| Within-group spread | Filter character | Particle radius |
-| F-statistic | Voice separation, stereo width and reverb | Displayed as a statistic |
-| New random sample | Changes the resulting F and voice relationships | Changes particle arrangement |
-
-F is mapped through a bounded logarithmic function so very large values do not overwhelm the audio controls. Low F values bring pitches closer together, narrow the stereo field and increase reverb; higher F values make the voices clearer and wider in stereo.
-
-The displayed F-statistic is descriptive for the generated sample. This prototype does not calculate p-values or make inferential claims.
-
-## Technology
-
-- JavaScript / Vite
+- JavaScript
+- Vite
 - Tone.js
 - HTML Canvas
 - CSS
 
 ## Project status
 
-Early prototype — version 0.2.0.
+**Early prototype.** VARIANCE is an exploration of creative coding and statistical sonification, not a statistical analysis package. Its generated samples and displayed F-statistic are intended for interactive exploration; the current prototype does not calculate inferential p-values or make claims about statistical significance.
 
 ## License
 
-MIT.
+MIT — see [LICENSE](LICENSE).
