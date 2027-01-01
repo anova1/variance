@@ -1,35 +1,38 @@
 # VARIANCE
 
-**A statistical instrument for sound and visual exploration.**
+**What if you could hear variance?**
 
-VARIANCE is an experimental browser instrument that translates the structure of a one-way ANOVA into an audiovisual system. Adjust three groups, change their within-group spread, and explore how the resulting variation appears in a generative particle field and an ambient three-voice synthesiser.
+VARIANCE is an experimental statistical instrument that translates the structure of a one-way ANOVA into ambient sound and generative visuals.
 
-> **What if you could hear variance?**
+It treats a statistical model as something to explore: adjust group means and within-group spread, generate new samples, watch the particle field respond, and listen to three evolving synthesiser voices.
 
-## Explore
+> An experiment at the intersection of mathematics, sound and creative coding.
 
-- Three adjustable groups, each represented by an ambient synthesiser voice.
-- Random normal samples, with **Resample** generating a fresh draw.
-- Live one-way ANOVA calculations from the current observations.
-- A generative particle field whose cluster positions follow group means and whose radius responds to within-group spread.
-- An audio mapping in which the F-statistic influences pitch separation, stereo width, filtering and reverb.
+## Explore the instrument
 
-Audio begins only after pressing **Start Sound**, in keeping with browser audio-permission requirements. Use headphones at a comfortable volume.
+The project is designed to run in a modern browser. Audio begins only after you press **Start Sound**, in accordance with browser audio-permission rules.
 
 ## How the mapping works
 
-| Statistical property | Sound | Visual |
+| Statistical property | Audio response | Visual response |
 |---|---|---|
-| Group mean | Voice pitch | Cluster position |
-| Within-group spread | Filter character | Particle radius |
-| F-statistic | Pitch separation, stereo width and reverb | Displayed alongside the particle field |
-| New random sample | Changes the resulting voice relationships | Changes the particle arrangement |
+| Group mean | Sets each voice's pitch centre | Moves the corresponding particle cluster |
+| Within-group spread | Changes filter character | Changes the cluster's spread / radius |
+| F-statistic | Controls pitch separation, stereo width and reverb | Displayed alongside the particle field |
+| Resampling | Generates a new set of observations and updates the voices | Reorganises the particle field |
 
-The F-statistic is mapped through a bounded logarithmic function so that very large values do not overwhelm the audio controls. Lower F values bring the voices closer together, narrow the stereo field and increase reverb; higher F values make the voices more distinct and spatially separated.
+The F-statistic is mapped through a bounded logarithmic function so that large values do not overwhelm the audio controls. In this prototype, lower F values bring the voices closer together and create a more blended spatial sound; higher values make the voices more distinct.
+
+**Statistical note:** VARIANCE calculates a one-way ANOVA F-statistic from three generated groups. It is an exploratory audiovisual instrument, not a statistical analysis package. It does not currently report inferential p-values.
 
 ## Run locally
 
-**Requirements:** Node.js and npm.
+### Requirements
+
+- Node.js 20 or later
+- npm
+
+### Install and start
 
 ```bash
 git clone https://github.com/anova1/variance.git
@@ -40,7 +43,7 @@ npm run dev
 
 Open the local URL printed by Vite (usually `http://localhost:5173`).
 
-To create and preview a production build:
+### Production build
 
 ```bash
 npm run build
@@ -49,15 +52,16 @@ npm run preview
 
 ## Built with
 
-- JavaScript
-- Vite
-- Tone.js
-- HTML Canvas
-- CSS
+- **JavaScript** — application logic and statistical calculations
+- **Tone.js** — browser-based sound synthesis
+- **HTML Canvas** — generative particle visualisation
+- **Vite** — development server and production build
 
 ## Project status
 
-**Early prototype.** VARIANCE is an exploration of creative coding and statistical sonification, not a statistical analysis package. Its generated samples and displayed F-statistic are intended for interactive exploration; the current prototype does not calculate inferential p-values or make claims about statistical significance.
+**Early prototype · v0.2.0**
+
+The instrument is actively evolving. The current focus is on refining the relationship between statistical behaviour, sound design and visual expression.
 
 ## License
 
